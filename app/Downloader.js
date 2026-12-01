@@ -24,7 +24,8 @@ async function api(path, opts) {
 function OptionButton({ opt, video, disabled }) {
   const [state, setState] = useState({ phase: "idle" });
   const alive = useRef(true);
-  useEffect(() => () => { alive.current = false; }, []);
+  // set true on every mount: React's dev double-mount runs the cleanup once, which would leave this false
+  useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
 
   async function start() {
     setState({ phase: "starting" });
