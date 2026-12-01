@@ -9,7 +9,7 @@ services:
     autoDeploy: true
     envVars:
       - key: MAX_DURATION_MIN
-        value: "60"
+        value: "180"
       - key: MAX_CONCURRENT
         value: "2"
       - key: RATE_LIMIT_PER_MIN
@@ -17,7 +17,9 @@ services:
       - key: FILE_TTL_MIN
         value: "30"
       - key: MAX_FILESIZE
-        value: 1G
+        value: 5G
+      - key: JOB_TIMEOUT_MIN
+        value: "60"
       - key: ALLOW_WEB
         value: "true"
       - key: CORS_ORIGINS
