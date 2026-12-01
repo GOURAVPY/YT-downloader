@@ -1,0 +1,34 @@
+# Render Blueprint — New → Blueprint → pick this repo
+services:
+  - type: web
+    name: tubefield
+    runtime: docker
+    plan: starter            # free works for testing, but sleeps after 15 min and has very little CPU
+    region: singapore        # closest to India; change if your users are elsewhere
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: MAX_DURATION_MIN
+        value: "60"
+      - key: MAX_CONCURRENT
+        value: "2"
+      - key: RATE_LIMIT_PER_MIN
+        value: "30"
+      - key: FILE_TTL_MIN
+        value: "30"
+      - key: MAX_FILESIZE
+        value: 1G
+      - key: ALLOW_WEB
+        value: "true"
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: CONTACT_EMAIL
+        sync: false           # you'll be asked for it on first deploy
+      - key: YT_API_KEY
+        sync: false
+      - key: API_KEYS
+        sync: false
+      - key: YTDLP_PROXY
+        sync: false
+      - key: BLOCKED_VIDEO_IDS
+        sync: false
