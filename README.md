@@ -121,11 +121,12 @@ console.log(job.status === "done" ? API.replace("/api/v1", "") + job.file_url : 
 ## Settings
 | Variable | Default | Meaning |
 |---|---|---|
-| `MAX_DURATION_MIN` | 60 | Longest video allowed |
+| `MAX_DURATION_MIN` | 180 | Longest video allowed (minutes) |
 | `MAX_CONCURRENT` | 2 | Downloads at once (the rest queue) |
 | `RATE_LIMIT_PER_MIN` | 30 | Requests per IP per minute (status polling isn't counted) |
 | `FILE_TTL_MIN` | 30 | Minutes a finished file stays available |
-| `MAX_FILESIZE` | 1G | Biggest file allowed |
+| `MAX_FILESIZE` | 5G | Biggest file allowed |
+| `JOB_TIMEOUT_MIN` | 60 | Minutes one download may run before it is stopped |
 | `YT_API_KEY` | – | Turns on search, channels and fast info |
 | `API_KEYS` | – | Comma-separated keys for outside apps. Empty means open |
 | `ALLOW_WEB` | true | Your own website works without a key |
