@@ -78,6 +78,10 @@ function VideoCard({ video }) {
   useEffect(() => setThumb(video.thumbnail), [video.thumbnail]);
   const vopts = video.options.filter((o) => o.kind === "video");
   const aopts = video.options.filter((o) => o.kind === "audio");
+  // last download error, shown under the row it came from ({kind, text})
+  const [err, setErr] = useState(null);
+  useEffect(() => setErr(null), [video.id]);
+  const errLine = (kind) => err?.kind === kind && <div className="opterr" role="alert">{err.text}</div>;
   return (
     <section className="result show">
       <div className="thumb">
@@ -88,9 +92,11 @@ function VideoCard({ video }) {
         <h2>{video.title}</h2>
         <div className="ch">{[video.channel, video.views != null ? fmtNum(video.views) + " views" : ""].filter(Boolean).join(" · ")}</div>
         <div className="grp">Video (MP4)</div>
-        <div className="opts">{vopts.map((o) => <OptionButton key={video.id + o.id} opt={o} video={video} disabled={video.too_long} />)}</div>
+        <div className="opts">{vopts.map((o) => <OptionButton key={video.id + o.id} opt={o} video={video} disabled={video.too_long} onError={setErr} />)}</div>
+        {errLine("video")}
         <div className="grp">Audio</div>
-        <div className="opts">{aopts.map((o) => <OptionButton key={video.id + o.id} opt={o} video={video} disabled={video.too_long} />)}</div>
+        <div className="opts">{aopts.map((o) => <OptionButton key={video.id + o.id} opt={o} video={video} disabled={video.too_long} onError={setErr} />)}</div>
+        {errLine("audio")}
         <div className="grp">Thumbnail</div>
         <div className="opts">
           <a className="opt" href={thumb} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>Thumbnail JPG</a>
