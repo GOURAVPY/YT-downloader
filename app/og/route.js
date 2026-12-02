@@ -1,13 +1,11 @@
 import { ImageResponse } from "next/og";
 
 // The picture shown when the site link is shared (WhatsApp, Facebook, X, Telegram, Discord)
-export const alt = "TubeField – Free YouTube Video & MP3 Downloader";
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+const size = { width: 1200, height: 630 };
 
 const ACCENT = "linear-gradient(135deg, #ff3b47, #ff7a45)";
 
-export default function Image() {
+export function GET() {
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", padding: "64px 72px",
