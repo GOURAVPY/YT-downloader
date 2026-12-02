@@ -9,7 +9,12 @@ export const metadata = {
   title: TITLE,
   description: DESC,
   openGraph: { type: "website", url: "/", siteName: "TubeField", title: TITLE, description: DESC, locale: "en_US" },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESC },
+  keywords: ["YouTube downloader", "YouTube to MP4", "YouTube to MP3", "4K video download", "free video downloader"],
+  alternates: { canonical: "/" },
 };
+
+export const viewport = { themeColor: "#0b0d12" };
 
 export default function RootLayout({ children }) {
   return (
