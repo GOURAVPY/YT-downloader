@@ -46,6 +46,8 @@
   .opt b{font-size:10px;background:var(--accent);padding:1px 5px;border-radius:4px}
   .opt.busy{opacity:.6;pointer-events:none}
   .opt.done{border-color:var(--ok)}
+  .opt.failed{border-color:#ff8a8a}
+  .opterr{color:#ff8a8a;font-size:13px;margin-top:10px;line-height:1.4}
   .note{color:var(--muted);font-size:13px;margin-top:14px}
   .spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:s .8s linear infinite;display:inline-block}
   @keyframes s{to{transform:rotate(360deg)}}
