@@ -18,6 +18,10 @@ export default function Image() {
           </div>
           TubeField
         </div>
+        <div style={{ display: "flex", flexDirection: "column", marginTop: 70, fontSize: 84, fontWeight: 800, lineHeight: 1.05, letterSpacing: -3 }}>
+          <div style={{ display: "flex" }}>Download YouTube videos</div>
+          <div style={{ display: "flex", backgroundImage: "linear-gradient(90deg, #ff3b47, #ff7a45)", backgroundClip: "text", color: "transparent" }}>in one click</div>
+        </div>
       </div>
     ),
     size
