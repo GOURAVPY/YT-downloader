@@ -1,8 +1,14 @@
 import "./globals.css";
 
+const SITE = process.env.SITE_URL || process.env.RENDER_EXTERNAL_URL || "http://localhost:3000";
+const TITLE = "TubeField – Free YouTube Video & MP3 Downloader";
+const DESC = "Paste a YouTube link, a channel link, or search. Download MP4 up to 4K or MP3 audio. Fast, free, no sign-up.";
+
 export const metadata = {
-  title: "TubeField – Free YouTube Video & MP3 Downloader",
-  description: "Paste a YouTube link, a channel link, or search. Download MP4 up to 4K or MP3 audio. Fast, free, no sign-up.",
+  metadataBase: new URL(SITE),
+  title: TITLE,
+  description: DESC,
+  openGraph: { type: "website", url: "/", siteName: "TubeField", title: TITLE, description: DESC, locale: "en_US" },
 };
 
 export default function RootLayout({ children }) {
