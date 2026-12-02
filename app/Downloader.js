@@ -21,7 +21,7 @@ async function api(path, opts) {
   return d;
 }
 
-function OptionButton({ opt, video, disabled }) {
+function OptionButton({ opt, video, disabled, onError }) {
   const [state, setState] = useState({ phase: "idle" });
   const alive = useRef(true);
   // set true on every mount: React's dev double-mount runs the cleanup once, which would leave this false
@@ -29,6 +29,7 @@ function OptionButton({ opt, video, disabled }) {
 
   async function start() {
     setState({ phase: "starting" });
+    onError?.(null);
     try {
       let job = await api("/api/v1/jobs", {
         method: "POST",
@@ -50,7 +51,8 @@ function OptionButton({ opt, video, disabled }) {
       a.remove();
       setState({ phase: "done", size: job.size });
     } catch (e) {
-      setState({ phase: "error", message: e.message });
+      setState({ phase: "error" });
+      onError?.({ kind: opt.kind, text: `${opt.label}: ${e.message}` });
     }
   }
 
@@ -64,11 +66,10 @@ function OptionButton({ opt, video, disabled }) {
 
   return (
     <div>
-      <button type="button" className={`opt${busy ? " busy" : ""}${state.phase === "done" ? " done" : ""}`} disabled={disabled} onClick={start}>
+      <button type="button" className={`opt${busy ? " busy" : ""}${state.phase === "done" ? " done" : ""}${state.phase === "error" ? " failed" : ""}`} disabled={disabled} onClick={start}>
         {text}
       </button>
       {state.phase === "downloading" && <div className="bar"><i style={{ width: `${state.progress || 0}%` }} /></div>}
-      {state.phase === "error" && <div style={{ color: "#ff8a8a", fontSize: 12, marginTop: 6, maxWidth: 220 }}>{state.message}</div>}
     </div>
   );
 }
