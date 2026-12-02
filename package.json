@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "node scripts/get-ytdlp.mjs && next build",
+    "prestart": "node scripts/get-ytdlp.mjs",
     "start": "next start -p ${PORT:-3000}"
   },
   "engines": {
